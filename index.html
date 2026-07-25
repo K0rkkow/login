@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#4facfe;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#3399ff;
+}
+
+.link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.link a{
+    color:#0077ff;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.message{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- CONNEXION -->
+    <div id="login">
+        <h2>Connexion</h2>
+
+        <input type="text" id="loginUser" placeholder="Nom d'utilisateur">
+
+        <input type="password" id="loginPass" placeholder="Mot de passe">
+
+        <button onclick="login()">Se connecter</button>
+
+        <div class="link">
+            Pas de compte ?
+            <a onclick="showRegister()">Créer un compte</a>
+        </div>
+    </div>
+
+    <!-- INSCRIPTION -->
+    <div id="register" style="display:none;">
+
+        <h2>Créer un compte</h2>
+
+        <input type="text" id="registerUser" placeholder="Nom d'utilisateur">
+
+        <input type="password" id="registerPass" placeholder="Mot de passe">
+
+        <button onclick="register()">Créer</button>
+
+        <div class="link">
+            Déjà inscrit ?
+            <a onclick="showLogin()">Se connecter</a>
+        </div>
+
+    </div>
+
+    <div class="message" id="message"></div>
+
+</div>
+
+<script>
+
+function showRegister(){
+    document.getElementById("login").style.display="none";
+    document.getElementById("register").style.display="block";
+    document.getElementById("message").innerHTML="";
+}
+
+function showLogin(){
+    document.getElementById("register").style.display="none";
+    document.getElementById("login").style.display="block";
+    document.getElementById("message").innerHTML="";
+}
+
+// Création du compte
+function register(){
+
+    let user=document.getElementById("registerUser").value;
+    let pass=document.getElementById("registerPass").value;
+
+    if(user=="" || pass==""){
+        message("Remplis tous les champs.","red");
+        return;
+    }
+
+    localStorage.setItem("username",user);
+    localStorage.setItem("password",pass);
+
+    message("Compte créé avec succès !","green");
+
+    showLogin();
+}
+
+// Connexion
+function login(){
+
+    let user=document.getElementById("loginUser").value;
+    let pass=document.getElementById("loginPass").value;
+
+    let savedUser=localStorage.getItem("username");
+    let savedPass=localStorage.getItem("password");
+
+    if(user===savedUser && pass===savedPass){
+        message("Connexion réussie !","green");
+
+        setTimeout(()=>{
+            alert("Bienvenue " + user + " !");
+            // window.location="accueil.html";
+        },500);
+
+    }else{
+        message("Nom d'utilisateur ou mot de passe incorrect.","red");
+    }
+
+}
+
+function message(text,color){
+    let msg=document.getElementById("message");
+    msg.innerHTML=text;
+    msg.style.color=color;
+}
+
+</script>
+
+</body>
+</html>
